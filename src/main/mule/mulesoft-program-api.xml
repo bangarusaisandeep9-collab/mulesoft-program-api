@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="dbcb72d7-2003-4cfe-b939-ff31b1cbb429" >
+		<http:listener-connection host="0.0.0.0" port="8081" />
+	</http:listener-config>
+	<flow name="mulesoft-program-apiFlow" doc:id="9536eeb9-ff30-4233-96f4-ef3c666afca4" >
+		<http:listener doc:name="Listener" doc:id="50c9bc83-3a36-41db-9149-1ffdbd8c84c8" config-ref="HTTP_Listener_config" path="/sss"/>
+		<logger level="INFO" doc:name="Logger" doc:id="b8241326-70f1-4bd9-9afb-e773d2d9955f" message="---0-strart---"/>
+		<ee:transform doc:name="Transform Message" doc:id="dcf208b5-505c-4f0a-9c93-d4c0fc85748e" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+{
+	"mess": "sandeep"
+}]]></ee:set-payload>
+			</ee:message>
+			<ee:variables >
+				<ee:set-variable variableName="variableone" ><![CDATA[10]]></ee:set-variable>
+			</ee:variables>
+		</ee:transform>
+		<logger level="INFO" doc:name="Logger" doc:id="9a138448-37fa-4177-86a2-3ac27d97c5c0" message="------end----"/>
+	</flow>
+</mule>
